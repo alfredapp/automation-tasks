@@ -33,6 +33,7 @@ let typeText = arguments[1].precomposedStringWithCanonicalMapping.utf16
 let delaySpeed = UInt32(arguments[2]) ?? 1000
 var uChar: UniChar
 var keyEvent: CGEvent? = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: true)
+keyEvent?.flags = [] // Ignore modifier keys
 
 for i in 0..<typeText.count {
   uChar = typeText[typeText.index(typeText.startIndex, offsetBy: i)]
